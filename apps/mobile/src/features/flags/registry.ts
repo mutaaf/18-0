@@ -111,31 +111,6 @@ export const FLAGS = {
   },
 
   /**
-   * What the gameday marquee says.
-   *
-   * The panel is the only place in the game that has to convert on a deadline
-   * -- the window closes and the board settles -- and there is no reason to
-   * believe the first wording chosen is the one that gets people through the
-   * turnstile. Three readings of the same offer:
-   *
-   *   control   "Enter Gameday"     -- the plain invitation
-   *   clock     "Play before kickoff" -- the deadline is the reason
-   *   field     "Today's 26 teams"    -- the restricted wheel is the reason
-   *
-   * Nothing about the game changes: same wheel, same visibility, same board,
-   * same scoring. Only the words on the door.
-   */
-  gameday_cta: {
-    key: 'gameday_cta',
-    kind: 'experiment',
-    summary: 'Wording of the gameday marquee and its call to action.',
-    owner: 'mutaaf',
-    removeBy: '2026-12-01',
-    fallback: 'control',
-    variants: ['control', 'clock', 'field'],
-    metric: 'gameday_started',
-  },
-  /**
    * Player photographs, on or off.
    *
    * Not a product decision -- a legal one, kept where it can be made in
@@ -200,7 +175,7 @@ export const FLAGS = {
     summary:
       'Offers the Turf theme on the account screen. Off ships Broadcast only, and anyone already on Turf is put back.',
     owner: 'mutaaf',
-    removeBy: '2026-12-01',
+    removeBy: '2027-03-01',
     fallback: false,
   },
 

@@ -27,9 +27,10 @@ Start a new feature from here; everything below this block is older and needs it
 - **iOS 27 SDK:** handled ahead of time by `plugins/with-scene-lifecycle.js`
   (#23). EAS still builds on the 26.5 SDK. If an Expo upgrade changes
   `AppDelegate.swift`, prebuild throws by design: update the plugin's snippets.
-- **Two flags expire on 2026-12-01:** `gameday_cta` and `theme_picker`.
-  `registry.test.ts` fails the build on 2026-12-02, so decide each one (ship
-  the winner, delete it, or move the date on purpose) before then.
+- **Flags that expired on 2026-12-01, decided:** `gameday_cta` never ran (it
+  was disabled throughout), so it is retired with its control copy shipped;
+  `theme_picker` moved to 2027-03-01, on purpose, pending the owner's call on
+  Turf. The cap in `registry.test.ts` is a flat twelve again.
 - **Item 15 is closed** and items 1, 2 and 13 still need a human or a live
   event.
 
@@ -343,8 +344,7 @@ it so the next restatement has a list to copy rather than a memory to trust.
 - **Retired cards accumulate.** 123 rows carry `retired_at` and no path removes
   them. Harmless — they are excluded from the wheel and from `select` — but a
   card retired for good, referenced by nothing, could eventually be deleted.
-- **The flags expire on purpose.** `gameday_cta` on **2026-12-01** and `gameday`
-  on **2027-03-01**; `registry.test.ts` fails the build the day after. That is
+- **The flags expire on purpose.** `gameday` and `theme_picker` on **2027-03-01**; `registry.test.ts` fails the build the day after. That is
   the mechanism, not a bug: delete the flag, ship the winner, or move the date
   deliberately.
 - **`scoringConfigForVersion()` has no runtime callers.** Both versions are now

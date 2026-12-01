@@ -45,42 +45,16 @@ function until(iso: string, now: number): string {
 }
 
 /**
- * Three readings of the same offer, chosen by the `gameday_cta` experiment.
- *
- * The panel is the only thing in the game that has to convert against a
- * deadline, and there is no reason to believe the first wording anybody wrote
- * is the one that gets people through the turnstile. Written out side by side
- * on purpose: a variant hidden behind string concatenation three screens away
- * is a variant nobody can review before it ships to a third of the players.
- *
- * Only the words change. Same wheel, same visibility, same board, same
- * scoring -- see the invariant in `features/flags/registry.ts`.
- *
- * Read by `GamedayCall`, which renders only while a gameday is open. That is
- * deliberate; the comment on that component explains why.
+ * The words on the door. There were three readings once, behind a
+ * `gameday_cta` experiment; it never ran (the flag was disabled until its
+ * `removeBy`), so control is what every player has always seen and is what
+ * shipped. A winner needs exposures, and an unread flag has none.
  */
-const CTA_COPY: Record<
-  string,
-  { readonly label: (day: Gameday) => string; readonly reason: (day: Gameday) => string }
-> = {
-  control: {
-    label: () => 'Enter Gameday',
-    reason: (day) =>
-      `The wheel holds only the ${day.franchises.length} franchises on the field today. ` +
-      'Stat lines on, ratings off, one board — and it belongs to this date.',
-  },
-  clock: {
-    label: () => 'Play before the whistle',
-    reason: () =>
-      'The board settles when the last game does. Every season built today is ranked ' +
-      'against every other season built today, and then it is finished.',
-  },
-  field: {
-    label: (day) => `Take today's ${day.franchises.length} teams`,
-    reason: (day) =>
-      `Thirty-two franchises, and today you may only have these ${day.franchises.length}. ` +
-      'The same seven slots, out of a much smaller history.',
-  },
+const CTA_COPY = {
+  label: (_day: Gameday) => 'Enter Gameday',
+  reason: (day: Gameday) =>
+    `The wheel holds only the ${day.franchises.length} franchises on the field today. ` +
+    'Stat lines on, ratings off, one board — and it belongs to this date.',
 };
 
 /**
@@ -301,7 +275,7 @@ function GamedayCall({
   onEnter: (day: Gameday) => void;
   shine: Animated.Value;
 }) {
-  const copy = CTA_COPY[useFlag('gameday_cta')] ?? CTA_COPY.control!;
+  const copy = CTA_COPY;
 
   return (
     <>
