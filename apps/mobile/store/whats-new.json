@@ -2,6 +2,44 @@
   "$comment": "The one source of release notes: the in-app What's New sheet, the release tag and the App Store \"What's New\" all read this. Newest first. One entry per marketing version in app.config.js. Rules (whats-new.test.ts enforces most of them): no league, club, player or brand names; no real people, politics or tragedy; family-friendly; every claim true of the build that ships it. See CLAUDE.md. A callout may carry \"to\" (a key of CALLOUT_DESTINATIONS in features/whats-new/notes.ts: play, games, leaderboard, challenges, stats, account): tapping it closes the sheet and opens that tab. Leave it out when the feature has no place of its own. To force the sheet without recording anything: ?whatsnew=<version> on the web, or in a development build on iOS the launch argument -whatsnew <version|current>, e.g. `xcrun simctl launch booted com.eighteenzerodcai.app -whatsnew current`.",
   "versions": [
     {
+      "version": "1.1.1",
+      "headline": "Hurry-up offense.",
+      "subhead": "Short week, holiday games and a playoff race that will not sit still. Fewer taps, faster screens, and the big room gets the lights.",
+      "callouts": [
+        {
+          "art": "play",
+          "title": "Right back in",
+          "line": "Play starts the lens you played last, and says which one.",
+          "to": "play"
+        },
+        {
+          "art": "games",
+          "title": "No more scrolling",
+          "line": "After a spin, the players who fit an open slot come first."
+        },
+        {
+          "art": "leaderboard",
+          "title": "Big-screen boards",
+          "line": "On Apple TV, stats, challenges and boards built for the remote.",
+          "to": "leaderboard"
+        },
+        {
+          "art": "icon",
+          "title": "Under the lights",
+          "line": "Apple TV opens in broadcast mode, with stadium lights over the field."
+        }
+      ],
+      "notes": [
+        "Every Play button starts the lens you played last, with ranked set the way you left it, and names that lens on the button. A Gameday or a challenge never becomes your default.",
+        "After a spin, players who can still fill an open slot are listed first, so a whole season plays without scrolling. The order says nothing about anyone's rating.",
+        "Pressing Play on the website starts a season right away, and an empty My Stats has a Play button of its own.",
+        "The result appears the moment you reveal it, while the server confirms the season in the background.",
+        "On Apple TV: broadcast mode is on from the start, stadium lights stand over the play screen and flash at the big moments, and My Stats, Challenges and Leaderboards are full pages you can walk with the remote.",
+        "On Apple TV the remote is much quicker to answer on the play list, and every screen starts the remote on its main button.",
+        "Sturdier underneath: slow connections time out instead of hanging, and a finished ranked season is retried until the server has it."
+      ]
+    },
+    {
       "version": "1.1.0",
       "headline": "Two-minute drill.",
       "subhead": "The holiday games are close and the playoff picture is filling in. Here is what is new before kickoff.",
