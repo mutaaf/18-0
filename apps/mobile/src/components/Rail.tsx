@@ -1,10 +1,9 @@
 import { forwardRef, useState, type ElementRef } from 'react';
-import { StyleSheet, TVFocusGuideView, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import Animated, { ReduceMotion, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Rail as RailGeometry } from '@/features/fold';
-import { isTV } from '@/features/tv/platform';
 import { DockIcon } from './DockIcons';
 import type { DockItemSpec } from './Dock';
 import { GlassPaint, TINT } from './GlassSurface';
@@ -39,25 +38,17 @@ export function Rail({
 }) {
   const insets = useSafeAreaInsets();
   const [shelf, setShelf] = useState({ width: 0, height: 0 });
-  // On a TV the whole column is a focus guide: pressing right from anywhere
-  // down the page lands on the rail -- on the tab it last left -- instead of
-  // only from the rows that happen to line up with a tile.
-  // Entering it lands on the tab you are on, the way tvOS's own tab bar does.
-  const Column = isTV ? TVFocusGuideView : View;
-  const [activeTile, setActiveTile] = useState<ElementRef<typeof Pressable> | null>(null);
+  // Never a TV (NavBar hands a TV the TVTabBar), so no focus guide here: one
+  // aimed at `destinations` was the dead block docs/apple-tv.md warns about.
 
   return (
-    <Column
-      // Off a tab (the account screen) there is no tab to land on. A guide
-      // with no destination takes focus itself, and one on `autoFocus` claimed
-      // the app's first focus away from Play -- so it simply stands down.
-      {...(isTV ? (activeTile ? { destinations: [activeTile] } : { enabled: false }) : null)}
+    <View
       style={[
         styles.column,
         {
           width: rail.width,
-          // Inside the overscan margin on a TV; in the inset on a Duo.
-          right: isTV ? insets.right : 0,
+          // In the inset on a Duo.
+          right: 0,
           // Clear of the status bar at the top of the column and of the
           // account disc at its foot. Only a Duo has a status bar in this
           // column -- its safe area already holds it, so it reserves nothing.
@@ -81,14 +72,13 @@ export function Rail({
         {items.map((item, index) => (
           <RailTile
             key={item.key}
-            ref={index === activeIndex ? setActiveTile : undefined}
             item={item}
             active={index === activeIndex}
             onPress={() => onSelect(index)}
           />
         ))}
       </View>
-    </Column>
+    </View>
   );
 }
 

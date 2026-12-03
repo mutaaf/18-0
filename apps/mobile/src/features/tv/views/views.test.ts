@@ -39,7 +39,7 @@ describe('the TV list-and-detail screens', () => {
     // animated component on a TV) the guide has nowhere to send focus and
     // takes it itself: an invisible block that Select does nothing on.
     const offenders = [...sources(resolve(ROOT, 'src')), ...sources(resolve(ROOT, 'app'))]
-      .filter((file) => /destinations=|\.setDestinations\(/.test(readFileSync(file, 'utf8')))
+      .filter((file) => /destinations\s*[=:]|\.setDestinations\(/.test(readFileSync(file, 'utf8')))
       .map((file) => relative(ROOT, file));
     expect(offenders).toEqual([]);
   });

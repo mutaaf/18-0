@@ -1,9 +1,8 @@
 import { Fragment, forwardRef, useEffect, useRef, useState, type ElementRef } from 'react';
-import { Animated, Platform, StyleSheet, TVFocusGuideView, Text, View, type ViewStyle } from 'react-native';
+import { Animated, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { Pressable } from '@/components/Pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFold } from '@/features/fold';
-import { isTV } from '@/features/tv/platform';
 import { DockIcon, type DockIconName } from './DockIcons';
 import { GlassPaint, TINT, radiusFor } from './GlassSurface';
 import { useHasHover } from './useHasHover';
@@ -81,14 +80,9 @@ export function Dock({
   const hasHover = useHasHover();
 
   const named = focus === null ? null : items[focus];
-  // On a TV the whole strip is a focus guide aimed at the tab you are on, so
-  // pressing down from anywhere on the page lands in the dock (see Rail.tsx).
-  const Stage = isTV ? TVFocusGuideView : View;
-  const [activeTile, setActiveTile] = useState<ElementRef<typeof Pressable> | null>(null);
 
   return (
-    <Stage
-      {...(isTV ? (activeTile ? { destinations: [activeTile] } : { enabled: false }) : null)}
+    <View
       style={[styles.stage, stage]}
       pointerEvents="box-none"
     >
@@ -129,7 +123,6 @@ export function Dock({
             {/* A dock separates the apps from the things that are yours. */}
             {item.dividerBefore ? <View style={styles.divider} /> : null}
             <DockTile
-              ref={index === activeIndex ? setActiveTile : undefined}
               item={item}
               index={index}
               focus={focus}
@@ -141,7 +134,7 @@ export function Dock({
           </Fragment>
         ))}
       </View>
-    </Stage>
+    </View>
   );
 }
 
