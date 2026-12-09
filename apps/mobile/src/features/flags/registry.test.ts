@@ -165,6 +165,26 @@ describe('flags cannot reach a rating', () => {
 });
 
 /**
+ * CLAUDE.md: "Never read a flag any other way: no `process.env.EXPO_PUBLIC_FEATURE_*`".
+ * A build-time env flag cannot be rolled back without a release and bypasses
+ * the registry's owner / removeBy / fallback, so it is the shortcut most likely
+ * to be taken. This was prose only.
+ */
+describe('the registry is the only way to gate a feature', () => {
+  it('no source file reads an EXPO_PUBLIC_FEATURE_* variable', () => {
+    for (const directory of ['apps/mobile', 'packages', 'supabase']) {
+      for (const file of sourceFiles(resolve(ROOT, directory))) {
+        if (file.endsWith('registry.test.ts')) continue;
+        expect(
+          /EXPO_PUBLIC_FEATURE_/.test(read(file)),
+          `${file.replace(ROOT, '')} gates a feature on an env variable; declare a flag instead`,
+        ).toBe(false);
+      }
+    }
+  });
+});
+
+/**
  * A flag nobody reads is configuration pretending to be a feature — and it is
  * the exact residue of a half-finished change or a half-removed experiment.
  */
