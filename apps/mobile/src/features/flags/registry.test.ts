@@ -165,6 +165,33 @@ describe('flags cannot reach a rating', () => {
 });
 
 /**
+ * CLAUDE.md: "never read a flag any other way: no process.env.EXPO_PUBLIC_FEATURE_*".
+ * An env-var flag bypasses the registry, so it has no owner, no removeBy date and
+ * no fallback -- and it is baked into the bundle at build time, so it cannot be
+ * rolled back without a release. The rule was prose only.
+ */
+describe('flags have one door', () => {
+  it('no app source reads a feature flag from the environment', () => {
+    const app = resolve(ROOT, 'apps/mobile');
+    const files = ['src', 'app', 'components', 'features']
+      .flatMap((d) => {
+        try {
+          return sourceFiles(resolve(app, d));
+        } catch {
+          return [];
+        }
+      })
+      .filter((f) => !f.endsWith('registry.test.ts'));
+    for (const file of files) {
+      expect(
+        /EXPO_PUBLIC_(FEATURE|FLAG)_/.test(read(file)),
+        `${file.replace(ROOT, '')} reads a flag from the environment; declare it in the registry`,
+      ).toBe(false);
+    }
+  });
+});
+
+/**
  * A flag nobody reads is configuration pretending to be a feature — and it is
  * the exact residue of a half-finished change or a half-removed experiment.
  */
