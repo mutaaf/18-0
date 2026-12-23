@@ -93,6 +93,17 @@ describe('phone-only native modules (docs/apple-tv.md)', () => {
     expect(unconverted).toEqual([]);
   });
 
+  it('every native Modal wraps its contents in a TVStage', () => {
+    // A Modal is another view controller, outside the stage's scale
+    // (docs/apple-tv.md): unwrapped, its contents lay out on the glass at
+    // half again the size and spill past the TV-safe area. Only a TV build
+    // shows it, so nothing else would go red.
+    const offenders = files
+      .filter((f) => /<Modal\b/.test(f.text) && !/<TVStage>/.test(f.text))
+      .map((f) => f.path);
+    expect(offenders, 'wrap the Modal contents in <TVStage> (@/features/tv/Stage)').toEqual([]);
+  });
+
   it('takes TextInput from the one that shows focus', () => {
     const offenders = files
       .filter((f) => f.path !== 'src/components/TextInput.tsx')
