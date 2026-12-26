@@ -600,25 +600,6 @@ export async function createChallenge(gameSessionId: string): Promise<string | n
   return data.share_token as string;
 }
 
-/**
- * Submits a completed roster for authoritative scoring. The client never sends
- * a rating — only which cards it picked and which spin allowed each one.
- */
-export async function submitCompletion(input: {
-  gameSessionId: string;
-  idempotencyKey: string;
-  assisted: boolean;
-  selections: { slot: string; cardId: string; spinSequence: number }[];
-  spins: { sequence: number; franchiseId: string; era: string }[];
-}): Promise<{ ok: boolean; error?: string }> {
-  if (!supabase) return { ok: false, error: 'backend_not_configured' };
-  const { data: auth } = await supabase.auth.getSession();
-  if (!auth.session) return { ok: false, error: 'unauthenticated' };
-
-  const { error } = await supabase.functions.invoke('complete-game', { body: input });
-  return error ? { ok: false, error: error.message } : { ok: true };
-}
-
 /** Anonymous sign-in, so a player can appear on a leaderboard without a form. */
 export async function ensureSession(): Promise<boolean> {
   if (!supabase) return false;
