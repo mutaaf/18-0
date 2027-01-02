@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -35,18 +35,17 @@ describe('phone performance (docs/performance.md)', () => {
   it('no screen subscribes to the whole game or history store', () => {
     // `useGameStore()` re-renders on every write: a session attaching, a spin,
     // a pick, a result stored. Select the fields the screen draws.
-    for (const path of [
-      'app/play.tsx',
-      'app/result.tsx',
-      'app/(tabs)/index.tsx',
-      'app/(tabs)/games.tsx',
-      'app/(tabs)/stats.tsx',
-      'app/(tabs)/leaderboard.tsx',
-      'app/(tabs)/challenges.tsx',
-    ]) {
+    // Every route, not a list of the busy ones: challenge.tsx and admin.tsx
+    // were missing from it and both subscribed to the whole game store.
+    const routes = (dir: string): string[] =>
+      readdirSync(resolve(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? routes(`${dir}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${dir}/${e.name}`] : [],
+      );
+    for (const path of routes('app')) {
       const source = read(path);
       expect(source, path).not.toMatch(/useGameStore\(\)/);
-      expect(source, path).not.toMatch(/useHistoryStore\(\)/);
+      // admin lists and deletes saved games, so it reads the whole history.
+      if (path !== 'app/admin.tsx') expect(source, path).not.toMatch(/useHistoryStore\(\)/);
     }
   });
 

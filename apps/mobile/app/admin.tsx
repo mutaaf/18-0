@@ -67,7 +67,6 @@ export default function Admin() {
 
   const overrides = useOverrideStore();
   const history = useHistoryStore();
-  const game = useGameStore();
 
   const summary = useMemo(() => summarise(), [unlocked, pending, history.games.length]);
   const events = useMemo(
@@ -246,7 +245,7 @@ export default function Admin() {
             label="Abandon the game in progress"
             action="Abandon"
             destructive
-            onPress={() => game.abandon()}
+            onPress={() => useGameStore.getState().abandon()}
           />
         </Section>
       </ScrollView>

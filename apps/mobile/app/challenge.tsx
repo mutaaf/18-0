@@ -38,7 +38,6 @@ export default function Challenge() {
   const { t } = useLocalSearchParams<{ t?: string }>();
   const token = typeof t === 'string' ? t : null;
 
-  const game = useGameStore();
   const [invite, setInvite] = useState<ChallengeInvite | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -81,6 +80,7 @@ export default function Challenge() {
     // different question from the one the other side answered.
     // `kind: 'challenge'`: answering one is a one-off, so it does not change
     // what Play starts next (state/next-season.ts, rule 3).
+    const game = useGameStore.getState();
     game.startGame('player_iq', { ranked: true, kind: 'challenge' });
     game.attachServerSession(opened.value.sessionId, opened.value.idempotencyKey);
     track('challenge_accepted', { challenge: invite.id });
